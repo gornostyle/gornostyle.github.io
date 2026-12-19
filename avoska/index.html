@@ -6,6 +6,21 @@
   <meta name="color-scheme" content="light">
   <title>Авоська с мандаринами</title>
   <meta name="description" content="Возьмите мандарин, раскачайте авоську или разрежьте её сетку.">
+  <script id="telegram-loader">
+    // Load the bridge only for a Mini App launch. The game never waits for the network.
+    const telegramLaunch = (() => {
+      const params = new URLSearchParams(location.hash.slice(1));
+      if (!params.get('tgWebAppVersion') || !params.get('tgWebAppPlatform')) return null;
+      return new Promise(resolve => {
+        const sdk = document.createElement('script');
+        sdk.src = 'https://telegram.org/js/telegram-web-app.js?65';
+        sdk.async = true;
+        sdk.onload = () => resolve(window.Telegram?.WebApp);
+        sdk.onerror = () => resolve(null);
+        document.head.appendChild(sdk);
+      });
+    })();
+  </script>
   <!-- Copyright 2012 The Press Start 2P Project Authors (cody@zone38.net), with Reserved Font Name "Press Start 2P".
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -134,6 +149,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE. -->
     .tools { bottom: var(--bottom); left: var(--left); }
     .settings { position: absolute; right: var(--right); bottom: var(--bottom); }
 
+    :root.telegram {
+      --top: calc(var(--margin) + var(--inset-top));
+      --bottom: calc(var(--margin) + var(--inset-bottom));
+      --left: calc(var(--margin) + var(--inset-left));
+      --right: calc(var(--margin) + var(--inset-right));
+      --app-height: min(100dvh, var(--tg-viewport-stable-height, 100dvh));
+    }
+    .telegram main { height: var(--app-height); }
+    .telegram.compact-tools .tools { display: grid; grid-template-columns: repeat(2, var(--button-size)); }
+
     #tool-cut { --up:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAFACAYAAADNkKWqAAAAAXNSR0IArs4c6QAABYlJREFUeJzt3cFNHUkUQNFmNIFAHENUQxw4KhyHyQSvZjGSkeuri1/lvueskWm+4eot+ukdBwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADDTw+oH4P8eX98+Vj8D672/PPvbvIO/Vj8AwCoCCGQJIJAlgECWAAJZAghkCSCQJYBAlgACWX+vfoDfqW1G/Pj3n9WPwAaejjW/97UNFBMgkCWAQJYAAlkCCGQJIJAlgECWAAJZAghkCSCQteyt79END5sRcD9P374Pfd1VNkZMgECWAAJZAghkCSCQJYBAlgACWQIIZAkgkCWAQNb2N0GA+xndvBq9WbL7xogJEMgSQCBLAIEsAQSyBBDIEkAgSwCBLAEEsgQQyJr+lrZbH3B9o7dDRq3aGDEBAlkCCGQJIJAlgECWAAJZAghkCSCQJYBAlgACWW6CADcbvh0yeWNkNhMgkCWAQJYAAlkCCGQJIJAlgECWAAJZAghkCSCQZRPkpFVvurupwpWM3hKafTvEBAhkCSCQJYBAlgACWQIIZAkgkCWAQJYAAlkCCGTZBPnE6IbHqo2M3Z8P/gQmQCBLAIEsAQSyBBDIEkAgSwCBLAEEsgQQyBJAICu3CVLboKj9vLubfUPG/9s5JkAgSwCBLAEEsgQQyBJAIEsAgSwBBLIEEMgSQCBreBPk8fXtY+Tr3MjgSmxuXJsJEMgSQCBLAIEsAQSyBBDIEkAgSwCBLAEEsgQQyMrdBOHXaps0Njw4DhMgECaAQJYAAlkCCGQJIJAlgECWAAJZAghkCSCQ9TD6hbvfBBk1ewNgldmf81U2I67yc1zFqr+395fnobaZAIEsAQSyBBDIEkAgSwCBLAEEsgQQyBJAIEsAgazcTRBv9v/a6Ocy+mb/7hs3fg84DhMgECaAQJYAAlkCCGQJIJAlgECWAAJZAghkCSCQldsE4Zzdb5HALUyAQJYAAlkCCGQJIJAlgECWAAJZAghkCSCQJYBAlk0QvsTuGx6jz+d2yDmzb83MZgIEsgQQyBJAIEsAgSwBBLIEEMgSQCBLAIEsAQSybIJwk9lv7K/atBj9OWyMXJsJEMgSQCBLAIEsAQSyBBDIEkAgSwCBLAEEsgQQyLIJwnEc19nwGDX7VkXt87sKEyCQJYBAlgACWQIIZAkgkCWAQJYAAlkCCGQJIJBlE+ROZm8KcB+73yyxMXKOCRDIEkAgSwCBLAEEsgQQyBJAIEsAgSwBBLIEEMiyCXLSqjf2V22W2Dy4D5/zfZgAgSwBBLIEEMgSQCBLAIEsAQSyBBDIEkAgSwCBLJsgn9j9JsPo93WLhJV2//0zAQJZAghkCSCQJYBAlgACWQIIZAkgkCWAQJYAAlk2QTiOww0KmkyAQJYAAlkCCGQJIJAlgECWAAJZAghkCSCQJYBAlgACWQIIZAkgkCWAQJYAAlkCCGQJIJAlgECWAAJZAghkuQnyidEbGU/fvn/xk5zj1gdX8v7y/DDz3zMBAlkCCGQJIJAlgECWAAJZAghkCSCQJYBAlgACWTZBTrJpAX8uEyCQJYBAlgACWQIIZAkgkCWAQJYAAlkCCGQJIJBlEwS42e63cEaZAIEsAQSyBBDIEkAgSwCBLAEEsgQQyBJAIEsAgazpmyCjb4i7pQH85/3l+WHF9zUBAlkCCGQJIJAlgECWAAJZAghkCSCQJYBAlgACWdPfvn58ffuY/W/OZANlL1e5LcE5NkEA7kwAgSwBBLIEEMgSQCBLAIEsAQSyBBDIEkAga8nb18ex/8YIcN6qDY9RJkAgSwCBLAEEsgQQyBJAIEsAgSwBBLIEEMgSQCBr67e0b2GzhK+w+yYD55gAgSwBBLIEEMgSQCBLAIEsAQSyBBDIEkAgSwABAAAAAAAAAAAAAAAA2NxPiNmvgByF3r0AAAAASUVORK5CYII=); --down:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAFACAYAAADNkKWqAAAFHklEQVR4Ae3B0VXjCBYFwOt3HAiKQ0Ql4kBRoThEJuz+z3x4ut1tw62qAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMATu4Rv6eX94yvU+3x7vYRfNgEoNQEoNQEoNQEoNQEoNQEoNQEoNQEoNQEodckP8fL+8RXgr/h8e73kB5gAlJoAlJoAlJoAlJoAlJoAlJoAlJoAlJoAlLrkyb28f3wF+JY+314veWITgFITgFITgFITgFITgFITgFITgFITgFITgFKXPLmX94+vAD/a59vrJQ8wASg1ASg1ASg1ASg1ASg1ASg1ASg1ASg1ASh1zYO8vH98BeCBJgClJgClJgClJgClJgClJgClJgClJgClJgClruGvOLc1j7DsR4B/NwEoNQEoNQEoNQEoNQEoNQEoNQEoNQEoNQEodQ2/5dzW3GLZjzzCua25xbIfgTYTgFITgFITgFITgFITgFITgFITgFITgFITgFLX8K/Obc0tlv3IT3Bua26x7Ef4885tzT0t+xH+aQJQagJQagJQagJQagJQagJQagJQagJQagJQ6po7e3n/+MoTO7c1t1j2I3Crc1tzT8t+hD9vAlBqAlBqAlBqAlBqAlBqAlBqAlBqAlBqAlDqGvgPzm3NLZb9yE9wbmvuadmP8DwmAKUmAKUmAKUmAKUmAKUmAKUmAKUmAKUmAKWuKbPsR25xbmt+gmU/ck/ntuYW57bmFst+5BHObc09LfsRvp8JQKkJQKkJQKkJQKkJQKkJQKkJQKkJQKkJQKlL7uzl/eMr1Du3NT/Bsh/heXy+vV5yRxOAUhOAUhOAUhOAUhOAUhOAUhOAUhOAUhOAUtfAH7DsR+7p3NbAvU0ASk0ASk0ASk0ASk0ASk0ASk0ASk0ASk0ASl0DD3Rua57Zua25xbIf4fuZAJSaAJSaAJSaAJSaAJSaAJSaAJSaAJSaAJS6Bv6Ac1tzT8t+5BHObc0tzm3NLZb9CM9jAlBqAlBqAlBqAlBqAlBqAlBqAlBqAlBqAlDqGvgPzm3NPS37kWe27EducW5rbnFua+5p2Y/w6yYApSYApSYApSYApSYApSYApSYApSYApSYApa7hqZzbGr6fZT/yCOe25hbLfoR/mgCUmgCUmgCUmgCUmgCUmgCUmgCUmgCUmgCUuoa/4tzW3GLZj9zTua15hGU/wp+37Ef4dROAUhOAUhOAUhOAUhOAUhOAUhOAUhOAUhOAUtfwW85tzS2W/cgjLPuRW5zbGmgzASg1ASg1ASg1ASg1ASg1ASg1ASg1ASg1ASh1DfwHy34E7u3z7fWSB5gAlJoAlJoAlJoAlJoAlJoAlJoAlJoAlJoAlJoAlJoAlJoAlJoAlJoAlJoAlJoAlJoAlJoAlJoAlLqG37LsR25xbmue2bIfgTYTgFITgFITgFITgFITgFITgFITgFITgFITgFLX8Fcs+xHguUwASk0ASk0ASk0ASk0ASk0ASk0ASk0ASk0ASk0ASk0ASk0ASk0ASk0ASk0ASk0ASk0ASk0ASk0ASl3yIC/vH18B+L/Pt9dLHmACUGoCUGoCUGoCUGoCUGoCUGoCUGoCUGoCUOqSJ/fy/vEV4Fv6fHu95IlNAEpNAEpNAEpNAEpNAEpNAEpNAEpNAEpNAEpdwr96ef/4Ct/O59vrJXCjCUCpCUCpCUCpCUCpCUCpCUCpCUCpCUCpCQAAAAAAAAAAAAAAAAA8tf8BIkCIj6Y1BaIAAAAASUVORK5CYII=); }
     #tool-grab { --up:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAFACAYAAADNkKWqAAAAAXNSR0IArs4c6QAABVhJREFUeJzt3dFNIzEUQNFhRSGkDqgK6iBVhTqgE7YBVpooZu3MPec7ShyIrt7HPHnbAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgJEeZh9gVU/vl+/ZZyj4entZ+je4+u9g9b/f6v7MPgDALAIIZAkgkCWAQJYAAlkCCGQJIJAlgECWAAJZj7MPMMroJ/Y/X59Hvh3/cNrW3rRY/Xcw+u9X2ywxAQJZAghkCSCQJYBAlgACWQIIZAkgkCWAQJYAAlnLP/W9d8Nj9Sf24R6czh9D32/1zRITIJAlgECWAAJZAghkCSCQJYBAlgACWQIIZAkgkDXtKW0bHnB8ezdLZm2MmACBLAEEsgQQyBJAIEsAgSwBBLIEEMgSQCBLAIGsx9kHANi7GTZ6Y8QECGQJIJAlgECWAAJZAghkCSCQJYBAlgACWQIIZNkEAe7G6I0REyCQJYBAlgACWQIIZAkgkCWAQJYAAlkCCGQJIJBlEwT4NZ+vz7tedzp//PJJfmYCBLIEEMgSQCBLAIEsAQSyBBDIEkAgSwCBLAEEsgQQyBJAIEsAgSwBBLIEEMgSQCBLAIEsAQSyBBDIEkAgy50gXGX03Q2z7ozY+7kcmwkQyBJAIEsAgSwBBLIEEMgSQCBLAIEsAQSyBBDIsglyp0ZvRuw1eoNi7/eY9bmj2UBZiwkQyBJAIEsAgSwBBLIEEMgSQCBLAIEsAQSyBBDIsgmymNpmxOqOsvnCz0yAQJYAAlkCCGQJIJAlgECWAAJZAghkCSCQJYBAlgACWQIIZAkgkCWAQJYAAlkCCGQJIJAlgECWAAJZAghkuROEbdvm3UFR+1zWYgIEsgQQyBJAIEsAgSwBBLIEEMgSQCBLAIEsAQSybIL8J6fzx+wj8Iv2/n9toKzFBAhkCSCQJYBAlgACWQIIZAkgkCWAQJYAAlkCCGTZBLnRrA0AmwdwOxMgkCWAQJYAAlkCCGQJIJAlgECWAAJZAghkCSCQZRPkTtnw4B6sfheOCRDIEkAgSwCBLAEEsgQQyBJAIEsAgSwBBLIEEMiyCcK2bce522T192MtJkAgSwCBLAEEsgQQyBJAIEsAgSwBBLIEEMgSQCBr+CbI0/vle8/rjvLk/FE2Co7yPeAaJkAgSwCBLAEEsgQQyBJAIEsAgSwBBLIEEMgSQCDLnSD/iU2Ln43+Hkf5u/Czr7eXh5HvZwIEsgQQyBJAIEsAgSwBBLIEEMgSQCBLAIEsAQSybIIsZvTGyOjPHb1pMfp7jGaz5NhMgECWAAJZAghkCSCQJYBAlgACWQIIZAkgkCWAQJZNkDt1lI0MmxbMZAIEsgQQyBJAIEsAgSwBBLIEEMgSQCBLAIEsAQSybIKwbZuNDJpMgECWAAJZAghkCSCQJYBAlgACWQIIZAkgkCWAQJYAAlkCCGQJIJAlgECWAAJZAghkCSCQJYBAlgACWQIIZLkTBLja6fwx+whDmACBLAEEsgQQyBJAIEsAgSwBBLIEEMgSQCBLAIEsmyDAdF9vLw8zPtcECGQJIJAlgECWAAJZAghkCSCQJYBAlgACWQIIZA3fBNn7RPdpu3zved3n6/NtBwJ2O8pdH3uZAIEsAQSyBBDIEkAgSwCBLAEEsgQQyBJAIEsAgSx3gnCV2qYAt5l118deJkAgSwCBLAEEsgQQyBJAIEsAgSwBBLIEEMgSQCBr+U0QmwewntU3PPYyAQJZAghkCSCQJYBAlgACWQIIZAkgkCWAQJYAAlnLP8399H75nn0G5jvK5gFrMQECWQIIZAkgkCWAQJYAAlkCCGQJIJAlgECWAAIAAAAAAAAAAAAAAACwuL+JDJ1dtlmkBAAAAABJRU5ErkJggg==); --down:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAFACAYAAADNkKWqAAAE7UlEQVR4Ae3BwXEbiQEEwMEUA9HGAUYFxqGNSogDzET2//zA2TyT4nR3AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOALu4T/yY+fv34Hvrj3t9dL+IsGYFQDMKoBGNUAjGoARjUAoxqAUQ3AqAZg1CVjfvz89TvA/+T97fWSb6ABGNUAjGoARjUAoxqAUQ3AqAZgVAMwqgEYdck38ePnr98BvpT3t9dLvrAGYFQDMKoBGNUAjGoARjUAoxqAUQ3AqAZg1CVf3I+fv34H+Nbe314v+QQNwKgGYFQDMKoBGNUAjGoARjUAoxqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjGoBRDcCoBmBUAzDqki/ux89fvwPwb+9vr5d8oAZgVAMwqgEY1QCMagBGNQCjGoBRDcCoBmBUAzCqARjVAIxqAEY1AKMagFENwKgGYFQDMKoBGPUS+Ac8btd8pOO85xmP2zUf6Tjv4ftqAEY1AKMagFENwKgGYFQDMKoBGNUAjGoARr2Eb+1xu+YzHOc9H+lxu+YZx3nPR3rcrvkMx3kP/7wGYFQDMKoBGNUAjGoARjUAoxqAUQ3AqAZg1Ev4Iz1u1zzjOO/5SI/bNfzVcd7zkR63a55xnPfw32sARjUAoxqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjGoBRDcCoBmBUAzCqARjVAIxqAEY1AKMagFEvgb/hOO/5DMd5z2c4znv4vhqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjGoBRL+FLedyu4ft63K55xnHewz+vARjVAIxqAEY1AKMagFENwKgGYFQDMKoBGPUS/i8et2uecZz3fKTH7ZpnHOc9sKYBGNUAjGoARjUAoxqAUQ3AqAZgVAMwqgEY9RK+teO8B/jPGoBRDcCoBmBUAzCqARjVAIxqAEY1AKMagFEvgb/hcbvmGcd5z0d63K55xnHe84zH7ZpnHOc9z3jcrnnGcd7D19EAjGoARjUAoxqAUQ3AqAZgVAMwqgEY1QCMeskn+fHz1+8MOc57nvG4XfOM47znMxznPc943K55xnHeA+9vr5d8ggZgVAMwqgEY1QCMagBGNQCjGoBRDcCoBmDUS/hSjvOeZzxu1zzjOO/5Do7zno90nPdAAzCqARjVAIxqAEY1AKMagFENwKgGYFQDMOol/JGO855nPG7XfKTjvOcZx3nPR3rcrvnKjvMe/jwNwKgGYFQDMKoBGNUAjGoARjUAoxqAUQ3AqJfwrR3nPR/pcbvmMxznPfDRGoBRDcCoBmBUAzCqARjVAIxqAEY1AKMagFEvgb/hOO+B76IBGNUAjGoARjUAoxqAUQ3AqAZgVAMwqgEY9RKAf8j72+slX1gDMKoBGNUAjGoARjUAoxqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjGoBRDcCoBmBUAzCqARjVAIxqAEY1AKMagFENwKgGYFQDMKoBGNUAjGoARjUAoy754n78/PU7wB/p/e31ki+sARjVAIxqAEY1AKMagFENwKgGYFQDMKoBGPUSgL/p/e31km+gARjVAIxqAEY1AKMagFENwKgGYFQDMKoBGHXJN/Hj56/f4Y/z/vZ6CXySBmBUAzCqARjVAIxqAEY1AKMagFENwKgGAAAAAAAAAAAAAAAAAL60fwHRNXjE6XgSKgAAAABJRU5ErkJggg==); }
     #tool-orbit { --up:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAFACAYAAADNkKWqAAAAAXNSR0IArs4c6QAABRZJREFUeJzt3cFt20AARUEqcCFyHVFVUR1yVXYdUSfOKcglsWmI0a74Zs6GRQnEwx74wWUBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKDqMvoB7O15e30dfA39cz6fcPcg8vo2+AIBRBBDIEkAgSwCBLAEEsgQQyBJAIEsAgSwBBLKeRl/AVtYuPH7++P6/L4UveF4sc2ZSW+Y4AQJZAghkCSCQJYBAlgACWQIIZAkgkCWAQJYAAlnTP/Vt4QH38/zytun/m31Z4gQIZAkgkCWAQJYAAlkCCGQJIJAlgECWAAJZAghkTf2U9rJYgsCM9rIYcQIEsgQQyBJAIEsAgSwBBLIEEMgSQCBLAIEsAQSyBBDIEkAgSwCBLAEEsgQQyBJAIEsAgSwBBLIEEMgSQCDradQHe9cHMJoTIJAlgECWAAJZAghkCSCQJYBAlgACWQIIZAkgkDVsCcJjen55G30JH5p9OTTq95v9dxnFCRDIEkAgSwCBLAEEsgQQyBJAIEsAgSwBBLIEEMiyBNm52ZcbW5v9+45aZKz9XWqLESdAIEsAgSwBBLIEEMgSQCBLAIEsAQSyBBDIEkAg6zDqg4+X1/c1f1d7Mn2t2RcPNXu5T7dejGx9n17Pp02b5QQIZAkgkCWAQJYAAlkCCGQJIJAlgECWAAJZAghkeSfIZCw8HtPs79yY/fpGcQIEsgQQyBJAIEsAgSwBBLIEEMgSQCBLAIEsAQSyLEHggVl43MYJEMgSQCBLAIEsAQSyBBDIEkAgSwCBLAEEsgQQyLIEuRPv+mBZtr8PLDxu4wQIZAkgkCWAQJYAAlkCCGQJIJAlgECWAAJZAghkWYLAB9YuLbyb4zE5AQJZAghkCSCQJYBAlgACWQIIZAkgkCWAQJYAAlmWIOzK1ksLC499cwIEsgQQyBJAIEsAgSwBBLIEEMgSQCBLAIEsAQSyLEFutHYpwN+NWm7AsjgBAmECCGQJIJAlgECWAAJZAghkCSCQJYBAlgACWZYg/zDqXRCzLxlq35d9cwIEsgQQyBJAIEsAgSwBBLIEEMgSQCBLAIEsAQSyckuQUQuPtdZ+rqXKfYy6D7gPJ0AgSwCBLAEEsgQQyBJAIEsAgSwBBLIEEMgSQCArtwSZ3dZLi9pyYy0Lj9vs5b5yAgSyBBDIEkAgSwCBLAEEsgQQyBJAIEsAgSwBBLJ2swTZyzsyRi0U9vJkv4UHX+EECGQJIJAlgECWAAJZAghkCSCQJYBAlgACWQIIZO1mCbLWXpYbW9vL9+AxXc+nw4jPdQIEsgQQyBJAIEsAgSwBBLIEEMgSQCBLAIEsAQSydrMEsWSA2+3l3TBrOQECWQIIZAkgkCWAQJYAAlkCCGQJIJAlgECWAAJZAghkCSCQJYBAlgACWQIIZAkgkCWAQJYAAlkCCGQJIJB1GH0BnzleXt/X/J13gvAVtXdfjHI9n6ZujBMgkCWAQJYAAlkCCGQJIJAlgECWAAJZAghkCSCQ9TT6Aj6z9kny52XdYgTgNydAIEsAgSwBBLIEEMgSQCBLAIEsAQSyBBDIEkAga/olCHA/s7/DY2tOgECWAAJZAghkCSCQJYBAlgACWQIIZAkgkCWAQFbqqe9lWZbjxbtD6KktPNZyAgSyBBDIEkAgSwCBLAEEsgQQyBJAIEsAgSwBBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABI+QXmFpCDuaRjzwAAAABJRU5ErkJggg==); --down:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAFACAYAAADNkKWqAAAEv0lEQVR4Ae3BAXFbhwIEwPONgEQ4nlHJOCJUEQ6ZiQug/TNq4/lWfLsbAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIDf9hL+0Y+fvz7CH+f97fUl8KAGYFQDMKoBGNUAjGoARjUAoxqAUQ3AqAZg1EvG/Pj56yPAb3l/e33JN9AAjGoARjUAoxqAUQ3AqAZgVAMwqgEY1QCMesk38ePnr48AT+X97fUlT6wBGNUAjGoARjUAoxqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjGoBRDcCoBmBUAzCqARjVAIxqAEY1AKMagFENwKgGYFQDMKoBGNUAjGoARjUAoxqAUac8uR8/f32Ep3G/HHlm5+stz+x+OfIVztdb+LsGYFQDMKoBGNUAjGoARjUAoxqAUQ3AqAZg1Cl8a/fLkSX3y5Fndr7e8hXulyOPOF9vWdIAjGoARjUAoxqAUQ3AqAZgVAMwqgEY1QCMOoU/0v1yhOdxvt7yzM7XWx5xvxx5xPl6y3fQAIxqAEY1AKMagFENwKgGYFQDMKoBGNUAjDqFp3K/HOHPc78cecT5estXuF+OPOJ8vWVJAzCqARjVAIxqAEY1AKMagFENwKgGYFQDMOoU4I91vxx5xPl6y1f48fPXRx7w/vb6ki/QAIxqAEY1AKMagFENwKgGYFQDMKoBGNUAjDqF/4v75QjcL0c+0/l6C/9dAzCqARjVAIxqAEY1AKMagFENwKgGYFQDMOoU4H86X295xP1y5BHn6y08jwZgVAMwqgEY1QCMagBGNQCjGoBRDcCoBmDUKfCNnK+3fKb75cgjztdb+PM0AKMagFENwKgGYFQDMKoBGNUAjGoARjUAo07ht9wvR/jvztdbPtP9cgQe1QCMagBGNQCjGoBRDcCoBmBUAzCqARjVAIw6hX90vxx5xPl6y2e6X448s/P1ls90vxyBr9IAjGoARjUAoxqAUQ3AqAZgVAMwqgEY1QCMOmXM/XLkEefrLV/hfL3lEffLkUecr7d8pvvlyJLz9Ra+rwZgVAMwqgEY1QCMagBGNQCjGoBRDcCoBmDUKTyV++XIZ7pfjvB35+st0ACMagBGNQCjGoBRDcCoBmBUAzCqARjVAIw65Zu4X4484ny95TPdL0c+0/l6y1e4X458B+frLTyP97fXlzyxBmBUAzCqARjVAIxqAEY1AKMagFENwKgGYNQpY+6XI5/pfL3lOzhfb4E1DcCoBmBUAzCqARjVAIxqAEY1AKMagFENwKhTvonz9RaAf6MBGNUAjGoARjUAoxqAUQ3AqAZgVAMwqgEYdQrAv/T+9vqSb6ABGNUAjGoARjUAoxqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjGoBRDcCoBmBUAzCqARjVAIxqAEY1AKMagFENwKgGYFQDMKoBGNUAjGoARjUAoxqAUS/5Jn78/PUR4Le8v72+ZEgDMKoBGNUAjGoARjUAoxqAUQ3AqAZgVAMw6iVjfvz89RH4ZO9vry/hj9MAjGoARjUAoxqAUQ3AqAZgVAMwqgEY1QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfIK/AHHudqBolbzIAAAAAElFTkSuQmCC); }
@@ -157,7 +182,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE. -->
     .settings-panel {
       position: absolute; right: 0; bottom: calc(var(--button-size) + var(--gap));
       width: min(374px, calc(100vw - var(--left) - var(--right)));
-      max-height: calc(100dvh - var(--top) - var(--bottom) - var(--button-size) - 2 * var(--gap));
+      max-height: calc(var(--app-height, 100dvh) - var(--top) - var(--bottom) - var(--button-size) - 2 * var(--gap));
       padding: 24px 26px 14px 22px;
       display: grid; gap: 7px;
       background: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNzIiIGhlaWdodD0iMTEyIiB2aWV3Qm94PSIwIDAgMTcyIDExMiIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj4KPHBhdGggZmlsbD0iIzIwOGRjNCIgZD0iTTEgN0gyVjVINFYzSDdWMkgzNlYxSDYzVjJIOThWMUgxNTBWMkgxNjVWM0gxNjhWNUgxNzBWOUgxNzFWMzFIMTcwVjQ3SDE3MVY3N0gxNzBWMTAzSDE2OVYxMDZIMTY3VjEwOEgxNjNWMTEwSDE0M1YxMTFIODFWMTEwSDYxVjExMUgxMVYxMTBINlYxMDlINFYxMDdIMlYxMDJIMVY3MUgwVjUzSDFWMzNIMFYxMEgxWiIvPgo8cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTIgOEgzVjZINVY0SDhWM0gzNlYySDYzVjNIOThWMkgxNTBWM0gxNjRWNEgxNjZWNUgxNjdWOEgxNjhWMzBIMTY3VjQ4SDE2OFY3NkgxNjdWMTAxSDE2NlYxMDRIMTYzVjEwNkgxNDFWMTA3SDgxVjEwNkg2MFYxMDdIMTBWMTA2SDZWMTA1SDRWMTAzSDNWMTAwSDJWNzFIMVY1M0gyVjMzSDFWMTBIMloiLz4KPC9zdmc+Cg==) center / 100% 100% no-repeat;
@@ -308,6 +333,49 @@ OTHER DEALINGS IN THE FONT SOFTWARE. -->
     let clock = 0;
     let remainder = 0;
     let pendingRips = 0;
+    let telegram = null;
+    let nextHaptic = 0;
+    let safeTop = 0, safeBottom = 0;
+
+    function connectTelegram(app) {
+      if (!app || !app.platform || app.platform === 'unknown') return;
+      telegram = app;
+      const root = document.documentElement;
+      function syncInsets() {
+        const inset = side => (app.safeAreaInset?.[side] || 0) + (app.contentSafeAreaInset?.[side] || 0);
+        safeTop = inset('top');
+        safeBottom = inset('bottom');
+        for (const side of ['top', 'bottom', 'left', 'right']) {
+          root.style.setProperty('--inset-' + side, 'max(env(safe-area-inset-' + side + ', 0px), ' + inset(side) + 'px)');
+        }
+        root.classList.add('telegram');
+        resize();
+      }
+      syncInsets();
+      if (app.isVersionAtLeast('8.0')) {
+        for (const event of ['safeAreaChanged', 'contentSafeAreaChanged', 'fullscreenChanged']) {
+          app.onEvent(event, syncInsets);
+        }
+        app.onEvent('fullscreenFailed', () => { if (!app.isFullscreen) app.expand(); });
+        app.onEvent('deactivated', clearGesture);
+      }
+      app.ready();
+      if (app.isVersionAtLeast('6.9')) app.setHeaderColor('#ffffff');
+      if (app.isVersionAtLeast('7.7')) app.disableVerticalSwipes();
+      if (!app.isFullscreen) {
+        app.expand();
+        if (app.isVersionAtLeast('8.0')) app.requestFullscreen();
+      }
+    }
+
+    // Coalesce a whole cut or a cluster of landing fruit into short taps.
+    function haptic(style) {
+      if (!telegram || telegram.isActive === false || !telegram.isVersionAtLeast('6.1')) return;
+      const now = performance.now();
+      if (now < nextHaptic) return;
+      nextHaptic = now + 110;
+      telegram.HapticFeedback?.impactOccurred(style);
+    }
 
     const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
@@ -485,6 +553,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE. -->
     }
 
     function playImpact(speed, fruit) {
+      haptic('soft');
       if (!audioReady()) return;
       const ctx = sound.ctx;
       const now = ctx.currentTime;
@@ -528,6 +597,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE. -->
       edge.active = false;
       breaks++;
       topologyChanged = true;
+      if (!pendingRips) haptic('light');
       pendingRips++;
     }
 
@@ -880,7 +950,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE. -->
       target.depth = depth * tiltCos - relativeY * tiltSin;
       const factor = scale * cameraDistance / Math.max(2, cameraDistance + target.depth);
       target.sx = viewWidth / 2 + across * factor;
-      target.sy = viewHeight * .475 - (relativeY * tiltCos + depth * tiltSin) * factor;
+      target.sy = safeTop + (viewHeight - safeTop - safeBottom) * .475 - (relativeY * tiltCos + depth * tiltSin) * factor;
       return target;
     }
 
@@ -901,7 +971,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE. -->
       dpr = Math.min(window.devicePixelRatio || 1, 2.5);
       scene.width = Math.round(viewWidth * dpr);
       scene.height = Math.round(viewHeight * dpr);
-      scale = Math.max(1, Math.min(viewWidth / (viewWidth < 600 && viewHeight > viewWidth ? 2.85 : 3.52), (viewHeight - 80) / 3.82));
+      const availableHeight = viewHeight - safeTop - safeBottom;
+      if (telegram) document.documentElement.classList.toggle('compact-tools', viewWidth > viewHeight && availableHeight < 300);
+      scale = Math.max(1, Math.min(viewWidth / (viewWidth < 600 && viewHeight > viewWidth ? 2.85 : 3.52), (availableHeight - 80) / 3.82));
       paint();
     }
 
@@ -1532,6 +1604,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE. -->
     resize();
     new ResizeObserver(resize).observe(scene);
     requestAnimationFrame(frame);
+    telegramLaunch?.then(connectTelegram);
   </script>
 </body>
 </html>
