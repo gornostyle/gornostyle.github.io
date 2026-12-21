@@ -130,8 +130,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE. -->
       --left: max(var(--margin), env(safe-area-inset-left, 0px));
       --right: max(var(--margin), env(safe-area-inset-right, 0px));
       --pointer: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAQCAYAAAAiYZ4HAAAA0ElEQVR4Aa3BwWnDQBBA0a+NziYVmFEZZnU16SMVmFUDcgEjSAMGt+HziJSxgjTgDiYK6CCEZfmQ9xA1FzXnRYFRThFRc14QmOQUETVnQ2Amp4ioOU8EFnKKiJqzIvBAThFRcx4IrMgpImrOQuCJnCKi5swENuQUETVnEnhBThFRc0YlK6quZ0nUvGSm6nr+5BTJKVJ1PUNTF8wEJlXXMzR1wYa394/P9uv7h6GpC0b32+V83R3b02HP6bDnuju299vlzKQcmrrgP4iai5qz8Av7BEzUdjF0CgAAAABJRU5ErkJggg==) 0 0, pointer;
-      --thumb: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAAAkklEQVR4AZ3BgQ2EIAxA0V8moXPIVDAHnYrOIZtwmGhyIXeJ+p6wiLUNFr0kYSGcYm2Dac8bKzXn0ksSJmGKtY09b9yh5vSSJPBCrG2EWNvY88ZTgR/UnIOa80/gpcADas4l8JIwxdrGnjfuUHMOgQfUnEMvSQInNecfNUfN+SacYm2DG3pJwiQsYm2DRS9JWHwAfFoxr6UPbpsAAAAASUVORK5CYII=);
-      --sunken: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAANCAYAAABy6+R8AAAAY0lEQVR4AZ3BUQ2FMAxA0dsqqQ+miumoq/pgTspI+CAvPLLtHFYIL8wjedFqETrhwTySAcLNPJJBQmceyQTlj2PfuBz7xi9lgbJAWSB05pFMEG7mkQxSJrVaRHgwj+RDq0XoTj4SGOqA382yAAAAAElFTkSuQmCC);
+      --thumb: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAAAYklEQVR4AZ3BMQHAMAhFwfejBCFxhQ5cISROaIZOTC13orHIojm+RSNeFll8cHyLS1wWWfxwfEtcFln8JIssBhZDi6HF0GJIXBZZ/LQYOL61GBIviyw+OL7FJRqLLJrjWzQPiAYc9cbDhccAAAAASUVORK5CYII=);
       font-family: "Press Start 2P", monospace;
       color: var(--blue);
       background: white;
@@ -207,23 +206,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE. -->
       background: linear-gradient(90deg, var(--blue) var(--progress), transparent var(--progress));
       clip-path: polygon(0 15%, 9% 15%, 9% 0, 27% 0, 27% 15%, 51% 15%, 51% 0, 77% 0, 77% 15%, 90% 15%, 90% 0, 100% 0, 100% 85%, 86% 85%, 86% 100%, 62% 100%, 62% 85%, 46% 85%, 46% 100%, 21% 100%, 21% 85%, 6% 85%, 6% 100%, 0 100%);
     }
+    /* Keep the native control for input, but hide all of its platform-specific paint. */
     input[type="range"] {
-      position: relative; z-index: 1; display: block; width: 100%; height: 44px;
-      margin: 0; padding: 0; background: transparent; appearance: none;
-      cursor: var(--pointer); touch-action: none; image-rendering: pixelated;
-      --knob: var(--thumb);
+      position: relative; z-index: 2; display: block; width: 100%; height: 44px;
+      margin: 0; padding: 0; border: 0; opacity: 0;
+      -webkit-appearance: none; appearance: none;
+      cursor: var(--pointer); touch-action: none;
     }
-    input[type="range"]:active { --knob: var(--sunken); }
-    input[type="range"]::-webkit-slider-runnable-track { height: 28px; background: transparent; }
-    input[type="range"]::-moz-range-track { height: 28px; background: transparent; }
     input[type="range"]::-webkit-slider-thumb {
-      appearance: none; width: 28px; height: 28px; border: 0;
-      background: var(--knob) center / contain no-repeat; image-rendering: pixelated;
+      -webkit-appearance: none; appearance: none; width: 28px; height: 28px; border: 0;
     }
-    input[type="range"]::-moz-range-thumb {
-      width: 28px; height: 28px; border: 0; border-radius: 0;
-      background: var(--knob) center / contain no-repeat; image-rendering: pixelated;
+    input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; }
+    .rail .knob {
+      position: absolute; z-index: 1; pointer-events: none;
+      width: 28px; height: 28px; top: 50%; left: var(--progress);
+      transform: translate(calc(0% - var(--progress)), -50%);
+      background: var(--thumb) center / contain no-repeat; image-rendering: pixelated;
     }
+    .rail:has(input:focus-visible) { outline: 2px dashed var(--blue); outline-offset: 1px; }
     @media (max-width: 390px) {
       :root { --button-size: clamp(46px, 16vw, 60px); --gap: 3px; }
       .settings-panel { padding-left: 17px; padding-right: 20px; }
@@ -261,15 +261,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE. -->
       <div class="settings-panel" id="settings-panel" role="group" aria-label="Настройки симуляции" hidden>
         <div class="meter">
           <label for="radius">Радиус разрыва <output id="radius-value" for="radius"></output></label>
-          <div class="rail"><input id="radius" type="range" min="2" max="22" value="6"></div>
+          <div class="rail"><input id="radius" type="range" min="2" max="22" value="6"><span class="knob" aria-hidden="true"></span></div>
         </div>
         <div class="meter">
           <label for="gravity">Гравитация <output id="gravity-value" for="gravity"></output></label>
-          <div class="rail"><input id="gravity" type="range" min="0" max="19.6" step="0.1" value="9.8"></div>
+          <div class="rail"><input id="gravity" type="range" min="0" max="19.6" step="0.1" value="9.8"><span class="knob" aria-hidden="true"></span></div>
         </div>
         <div class="meter">
           <label for="strength">Прочность нитей <output id="strength-value" for="strength"></output></label>
-          <div class="rail"><input id="strength" type="range" min="5" max="160" value="100"></div>
+          <div class="rail"><input id="strength" type="range" min="5" max="160" value="100"><span class="knob" aria-hidden="true"></span></div>
         </div>
       </div>
     </div>
@@ -1201,7 +1201,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE. -->
         const steps = Math.ceil(Math.hypot(sx-x, sy-y) / 7);
         ink.fillStyle = threadColor;
         for (let i=1; i<steps; i++) ink.fillRect(Math.round(x+(sx-x)*i/steps), Math.round(y+(sy-y)*i/steps), 3, 3);
-        pixelRing(sx, sy, grip.fruit ? projectedRadius(grip.anchor) + 2 : 6, grip.fruit ? .93 : 1);
+        if (grip.fruit) {
+          const size = projectedRadius(grip.anchor) + 2;
+          ink.beginPath();
+          ink.ellipse(grip.anchor.sx, grip.anchor.sy, size, size * .93, 0, 0, Math.PI * 2);
+          ink.strokeStyle = threadColor;
+          ink.lineWidth = 1.65;
+          ink.stroke();
+        } else {
+          pixelRing(sx, sy, 6);
+        }
       }
       if (action === 'cut') {
         pixelRing(x, y, brushSize());
