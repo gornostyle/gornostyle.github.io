@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
-  <title>Авоська с мандаринами</title>
-  <meta name="description" content="Возьмите мандарин, раскачайте авоську или разрежьте её сетку.">
+  <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABUUlEQVR4Aa3BMWrcQBSA4f9NJXZLg5tAYBtjo24bg6+Q0hdYDLmCIU3Abgw+hLxHULOFm5SBFBKkGBhXA0u28AE8WTDMs0ZIRlYUkyLfJ/yjm/pMGfiy/C40DH9xdX6kdG7qM6VRVhlllVFWGT3DO67Oj5RGWWWUVUby+PCbH5+/CR1hRDe50rkunrlbHNDzhz+RyyAMCB3d5MrIdfFM8vX0F2NyGYSG0NBNriTLFa16zSvraeULsJ5ecJF5sRdDb7miVa/BelrW88p6pohuciVZrqBe84b1vCe4iKFXr2lZT8t6xoKL9IKLJIYh62lZz5TZsWHMyCcrJNYzKV/QCy6SBBdJ5sVeDIn1tPIFf7CeJLhIElwk2e4MidDR25kyElxkdmwILjK03RlO7oPQEAb0dqY0gotM2e4Mycl9EDrChKeLTLc7w9DHD5F5sRf+txcJGITL6YNDdAAAAABJRU5ErkJggg==">
+  <title>авоська с мандаринами</title>
+  <meta name="description" content="возьмите мандарин, раскачайте авоську или разрежьте её сетку.">
   <script id="telegram-loader">
     // Load the bridge only for a Mini App launch. The game never waits for the network.
     const telegramLaunch = (() => {
@@ -146,7 +147,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE. -->
     .controls { position: absolute; display: flex; gap: var(--gap); }
     .actions { top: var(--top); left: var(--left); }
     .tools { bottom: var(--bottom); left: var(--left); }
-    .settings { position: absolute; right: var(--right); bottom: var(--bottom); }
+    .settings, .info { position: absolute; right: var(--right); }
+    .settings { bottom: var(--bottom); }
+    .info { top: var(--top); }
 
     :root.telegram {
       --top: calc(var(--margin) + var(--inset-top));
@@ -167,6 +170,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE. -->
     #settings-toggle { --up:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAFACAYAAADNkKWqAAAAAXNSR0IArs4c6QAABPxJREFUeJzt3dFRIkEUQFHcMhCIY41qiUOjwjiWTNgEdKspB3pm7jnfFA6it95Hv+rDAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKDoZfYDwJod3y+32c+whOv5zf/6F37NfgCAWQQQyBJAIEsAgSwBBLIEEMgSQCBLAIEsAQSyXmc/wLPt5WQ/z/H3z+/Zj7CI02Hs7762MWICBLIEEMgSQCBLAIEsAQSyBBDIEkAgSwCBLAEEsnZz6nt0w2MvJ/vhEU4fn4u+39o3S0yAQJYAAlkCCGQJIJAlgECWAAJZAghkCSCQJYBA1qpPaR8ONjzgmZbeBBk1a2PEBAhkCSCQJYBAlgACWQIIZAkgkCWAQJYAAlkCCGQJIJAlgECWAAJZAghkCSCQJYBAlgACWQIIZAkgkCWAQNbr7AdgW5a+M8JdLusy+n3MujtkaSZAIEsAgSwBBLIEEMgSQCBLAIEsAQSyBBDIEkAgyybIk9ig+Nro72Xtn9f3u00mQCBLAIEsAQSyBBDIEkAgSwCBLAEEsgQQyBJAIGvaJsjx/XIbeZ0T8bB/oz24nt9elvy5JkAgSwCBLAEEsgQQyBJAIEsAgSwBBLIEEMgSQCDLnSAbNesujdH3W/qOjFn28jn4mgkQyBJAIEsAgSwBBLIEEMgSQCBLAIEsAQSyBBDIsgnyQzYFtmnt39us5xvd9NnLRpAJEMgSQCBLAIEsAQSyBBDIEkAgSwCBLAEEsgQQyLIJ8o21n2Bf+q6PmqV/f/5etskECGQJIJAlgECWAAJZAghkCSCQJYBAlgACWQIIZNkE+cbaNwVG388GwDb53p7DBAhkCSCQJYBAlgACWQIIZAkgkCWAQJYAAlkCCGTZBHmS0ZP9a79bAvbEBAhkCSCQJYBAlgACWQIIZAkgkCWAQJYAAlkCCGTZBOEuszZV3IHCI5gAgSwBBLIEEMgSQCBLAIEsAQSyBBDIEkAgSwCBLJsg7IqNEe5hAgSyBBDIEkAgSwCBLAEEsgQQyBJAIEsAgSwBBLJsgnCX0Q2Kpe8OsbnBI5gAgSwBBLIEEMgSQCBLAIEsAQSyBBDIEkAgSwCBLJsgwN2W3vSZxQQIZAkgkCWAQJYAAlkCCGQJIJAlgECWAAJZAghk2QThIdzhwRaYAIEsAQSyBBDIEkAgSwCBLAEEsgQQyBJAIEsAgSybILAAmy/bZAIEsgQQyBJAIEsAgSwBBLIEEMgSQCBLAIEsAQSybIKsjI0Ciq7nt5cZP9cECGQJIJAlgECWAAJZAghkCSCQJYBAlgACWQIIZE3bBBk9+X06XG4jr7NBAdzLBAhkCSCQJYBAlgACWQIIZAkgkCWAQJYAAlkCCGS5EwQCTh+fsx9hlUyAQJYAAlkCCGQJIJAlgECWAAJZAghkCSCQJYBAlk0Q+A8bFD8zevfPLCZAIEsAgSwBBLIEEMgSQCBLAIEsAQSyBBDIEkAga9WntO9xfL/cZj8DVKx9w2OUCRDIEkAgSwCBLAEEsgQQyBJAIEsAgSwBBLIEEMhyJwhs2F42MmYxAQJZAghkCSCQJYBAlgACWQIIZAkgkCWAQJYAAlm5U+TuDuERbGRskwkQyBJAIEsAgSwBBLIEEMgSQCBLAIEsAQSyBBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIOUfcjd7vHBE7PcAAAAASUVORK5CYII=); --down:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAFACAYAAADNkKWqAAAEZklEQVR4Ae3BAVEbigIEwMtNhBAdQVXQQVQRHcEJz0D/DPzSQrndDQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAbzsE+J8enl/eMuT16fGQIQ3AqAZgVAMwqgEY1QCMagBGNQCjGoBRDcCoQ/ilh+eXtwC/9Pr0eMgP0ACMagBGNQCjGoBRDcCoBmBUAzCqARjVAIw6ZMzD88tbgL/i9enxkG+sARjVAIxqAEY1AKMagFENwKgGYFQDMKoBGHXMD/Hw/PIWgA9oAEY1AKMagFENwKgGYFQDMKoBGNUAjGoARh0DH3C/nPOZTtdb4Ks0AKMagFENwKgGYFQDMKoBGNUAjGoARjUAo47hr7hfzvlMp+stP8H9cs57nK63fGf3yzmf6XS9hT+vARjVAIxqAEY1AKMagFENwKgGYFQDMKoBGHXMN/fw/PIWgD+gARjVAIxqAEY1AKMagFENwKgGYFQDMKoBGHUM/6T75Zz3OF1v+Uyn6y3vcb+c8xPcL+fwczUAoxqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjjuG33C/n8O+5X875zu6Xc77C6XrLkgZgVAMwqgEY1QCMagBGNQCjGoBRDcCoBmDUMfzS/XLOd3a63sL/73S95TPdL+d8Z6frLV/h4fnlLe/w+vR4yBdoAEY1AKMagFENwKgGYFQDMKoBGNUAjGoARh3DL52ut3ym++Wcz3S/nPMep+st/HtO11v48xqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjGoBRx/BXnK63vMf9cg7wdzQAoxqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjjoEPuF/O+Qr3yznvcbreAu/VAIxqAEY1AKMagFENwKgGYFQDMKoBGNUAjDoGfpD75Zz3OF1vgQZgVAMwqgEY1QCMagBGNQCjGoBRDcCoBmDUMfABp+st73G/nPOZTtdb4LM1AKMagFENwKgGYFQDMKoBGNUAjGoARjUAoxqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjGoBRDcCoY+APOF1vgdenx0O+sQZgVAMwqgEY1QCMagBGNQCjGoBRDcCoBmDUMcBvO11v4d/TAIxqAEY1AKMagFENwKgGYFQDMKoBGNUAjDqGb+V0vQX4OxqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjGoBRDcCoBmBUAzCqARjVAIxqAEY1AKMagFENwKgGYNQhP8TD88tbgG/l9enxkG+sARjVAIxqAEY1AKMagFENwKgGYFQDMKoBGNUAjGoARjUAoxqAUQ3AqAZgVAMwqgEY1QCMagBGHQPwQa9Pj4f8AA3AqAZgVAMwqgEY1QCMagBGNQCjGoBRDcCoQ8Y8PL+8Bb7I69PjIXwbDcCoBmBUAzCqARjVAIxqAEY1AKMagFENAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABD/gO2YF3kKPUYewAAAABJRU5ErkJggg==); }
     #sound { --up:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAFACAYAAADNkKWqAAAAAXNSR0IArs4c6QAABOpJREFUeJzt3cFNG1EYRtFH5EJwHVAV1AFVQR3QCVllZ0UPMXie556ztqIRhKt/4U8zBgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACs627vB+B33b+8fe39DOzv8/nR3/oFf/Z+AIC9CCCQJYBAlgACWQIIZAkgkCWAQJYAAlkCCGSd9n6AVR1lQfHx9LD3I7CA85j7/1xbjLgAgSwBBLIEEMgSQCBLAIEsAQSyBBDIEkAgSwCBrNS3vseYX3hYUFB0fn2f+txRFiMuQCBLAIEsAQSyBBDIEkAgSwCBLAEEsgQQyBJAIOsQ3+Yew8IDtjC7BJm1+mLEBQhkCSCQJYBAlgACWQIIZAkgkCWAQJYAAlkCCGSd9n4AWNnsMsLC6LLZhdZeixEXIJAlgECWAAJZAghkCSCQJYBAlgACWQIIZAkgkLX8EsS7PrgFFiO3yQUIZAkgkCWAQJYAAlkCCGQJIJAlgECWAAJZAghkLb8EYS2zi4dZqy8jZp9v658L1+ECBLIEEMgSQCBLAIEsAQSyBBDIEkAgSwCBLAEEsixBGGMcZ8mw17s5tl6MrL6QOQoXIJAlgECWAAJZAghkCSCQJYBAlgACWQIIZAkgkGUJcnBHWXhszSKDMVyAQJgAAlkCCGQJIJAlgECWAAJZAghkCSCQJYBAliXIjbLwuGzrd3NwbC5AIEsAgSwBBLIEEMgSQCBLAIEsAQSyBBDIEkAgyxJkMRYKx7b1UsU7S37GBQhkCSCQJYBAlgACWQIIZAkgkCWAQJYAAlkCCGRZglyJhcdlFg/syQUIZAkgkCWAQJYAAlkCCGQJIJAlgECWAAJZAghkCSCQJYBAlgACWQIIZAkgkCWAQJYAAlkCCGQJIJAlgECWAAJZAghkCSCQJYBAlgACWQIIZAkgkCWAQJYAAlkCCGSd9n6Aio+nh6nPnV/ff/lJGGP+98GxuQCBLAEEsgQQyBJAIEsAgSwBBLIEEMgSQCBLAIEsS5DF7LVQsEChyAUIZAkgkCWAQJYAAlkCCGQJIJAlgECWAAJZAghkWYIwxth+gWJZctnsz8U7S67DBQhkCSCQJYBAlgACWQIIZAkgkCWAQJYAAlkCCGRZgvArLBm4BS5AIEsAgSwBBLIEEMgSQCBLAIEsAQSyBBDIEkAgyxIErshCZi0uQCBLAIEsAQSyBBDIEkAgSwCBLAEEsgQQyBJAIEsAgSwBBLIEEMgSQCBLAIEsAQSyBBDIEkAgSwCBLAEEsg7zTpDz6/vU57yTAfjHBQhkCSCQJYBAlgACWQIIZAkgkCWAQJYAAlkCCGQdZgkCRbMLqL18Pj/e7f0M/+MCBLIEEMgSQCBLAIEsAQSyBBDIEkAgSwCBLAEEspb+lvZ33L+8fW3579XeHbL6ooC1rL7wmOUCBLIEEMgSQCBLAIEsAQSyBBDIEkAgSwCBLAEEsg7xbe7v2HoxAkdylIXHLBcgkCWAQJYAAlkCCGQJIJAlgECWAAJZAghkCSCQddr7AWBLtSUDP+MCBLIEEMgSQCBLAIEsAQSyBBDIEkAgSwCBLAEEsnxr/oe8Y+QyiwxugQsQyBJAIEsAgSwBBLIEEMgSQCBLAIEsAQSyBBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2MRfWAdzJUIXik0AAAAASUVORK5CYII=); --down:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAFACAYAAADNkKWqAAAELUlEQVR4Ae3B0VUiBgAEwGUfhUgdWBXWIVVJHdiJyb/5IJe7nOfOTAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAmHEI/O3p9e0jzHt/eT5kSAMwqgEY1QCMagBGNQCjGoBRDcCoBmBUAzDqEP6Tp9e3j8CY95fnQ76BBmBUAzCqARjVAIxqAEY1AKMagFENwKgGYNQx/KOn17ePAN9aAzCqARjVAIxqAEY1AKMagFENwKgGYFQDMOqQMU+vbx+Bn+x+OecRp+stS95fng/5whqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjGoBRxwD/m/vlnEecrrfw6zUAoxqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjjvkmnl7fPsKXcb+c8zOdrrd8ZafrLY+4X87h62gARjUAoxqAUQ3AqAZgVAMwqgEY1QCMagBGHQP/wv1yzndwv5zziNP1lp/pdL3lEffLOY84XW/hxzUAoxqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjjoG/3S/n8Nn9cs4jTtdb+PM0AKMagFENwKgGYFQDMKoBGNUAjGoARjUAo47hW7tfzuGz0/WWR9wv5/B9NQCjGoBRDcCoBmBUAzCqARjVAIxqAEY1AKOO4Y90v5zD93W63vKI++WcR5yut/BZAzCqARjVAIxqAEY1AKMagFENwKgGYFQDMOoYvpT75Rw+u1/OecTpegs8qgEY1QCMagBGNQCjGoBRDcCoBmBUAzCqARjVAIxqAEY1AKMagFENwKgGYFQDMKoBGNUAjGoARjUAoxqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjGoBRx/ClnK63POJ+OYdf73S9he+rARjVAIxqAEY1AKMagFENwKgGYFQDMKoBGHUMf6TT9Zbf4X45B76LBmBUAzCqARjVAIxqAEY1AKMagFENwKgGYNQx8C+crrf8TPfLOXx2v5zziNP1Fn5cAzCqARjVAIxqAEY1AKMagFENwKgGYFQDMOoY+I1O11vgd2kARjUAoxqAUQ3AqAZgVAMwqgEY1QCMagBGHQN8OafrLfx6DcCoBmBUAzCqARjVAIxqAEY1AKMagFENwKhDxjy9vn0E+F+8vzwf8oU1AKMagFENwKgGYFQDMKoBGNUAjGoARjUAoxqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjGoBRDcCoQ/hHT69vH4Ex7y/PhwxpAEY1AKMagFENwKgGYFQDMKoBGNUAjGoARh3Cf/L0+vYRftj7y/Mh8Js0AKMagFENwKgGYFQDMKoBGNUAjGoARjUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMCX8xdozVetY/eY5wAAAABJRU5ErkJggg==); }
     #sound[aria-pressed="false"] {background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAFACAYAAADNkKWqAAAEA0lEQVR4Ae3B21UaCgAEwGUPhUgdWBXWIVVJHdiJN//JRx7matyZCQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMw6Bbx6eX97CvNenx0OGNACjGoBRDcCoBmBUAzCqARjVAIxqAEY1AKMO4Y88PL+8Bca8Pj0e8gU0AKMagFENwKgGYFQDMKoBGNUAjGoARjUAo47hhx6eX94CfGkNwKgGYFQDMKoBGNUAjGoARjUAoxqAUQ3AqEPGPDy/vAX4X7w+PR7yiTUAoxqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjGoBRDcCoBmBUAzCqARjVAIxqAEY1AKMagFENwKhjvoiH55e38GncL+e8p9P1FnhvDcCoBmBUAzCqARjVAIxqAEY1AKMagFENwKhj4BfcL+fAV9EAjGoARjUAoxqAUQ3AqAZgVAMwqgEY1QCMOga+uV/O4d9zv5zznk7XW5Y0AKMagFENwKgGYFQDMKoBGNUAjGoARjUAo47hS7tfzuHfc7+cw9/XAIxqAEY1AKMagFENwKgGYFQDMKoBGNUAjDqGf9L9cg6/734552ecrre8p/vlnI9wut7C9xqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjGoBRx/Cp3C/n8L375Zyfcbre8p7ul3M+s9P1Fn5fAzCqARjVAIxqAEY1AKMagFENwKgGYFQDMOoY4NM5XW/h72sARjUAoxqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjGoBRDcCoBmBUAzCqARjVAIxqAEY1AKMagFHH8Kmcrrf8jPvlHL6u++Wcn3G63sLvawBGNQCjGoBRDcCoBmBUAzCqARjVAIxqAEYdwz/pdL3lI9wv53wFp+st0ACMagBGNQCjGoBRDcCoBmBUAzCqARjVAIw6Bn7B6XrLe7pfzoGP0gCMagBGNQCjGoBRDcCoBmBUAzCqARjVAIw6Bj7Q6XoLfJQGYFQDMKoBGNUAjGoARjUAoxqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjGoBRDcCoBmBUAzCqARh1yJiH55e3AP+L16fHQz6xBmBUAzCqARjVAIxqAEY1AKMagFENwKgGYFQDMKoBGNUAjGoARjUAoxqAUQ3AqAZgVAMwqgEYdQg/9PD88hYY8/r0eMiQBmBUAzCqARjVAIxqAEY1AKMagFENwKgGYNQh/JGH55e38Ntenx4PgQ/SAIxqAEY1AKMagFENwKgGYFQDMKoBGNUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACfzn/d9UpPpaxjXgAAAABJRU5ErkJggg==);}
+    #info-toggle { --up:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAFACAYAAADNkKWqAAAET0lEQVR4Ae3BUXUaigIEwGVPhAQdRBXRAapAB3GSK+D1g/a0r2l2ZgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAw6RD+L14vt8/wx328vx0CT2oARjUAoxqAUQ3AqAZgVAMwqgEY1QCMagBGHcIPvV5un/mNHudT+POO13uWfLy/HcIvawBGNQCjGoBRDcCoBmBUAzCqARjVAIxqAEYdMub1cvvMEx7nU+CrO17vecbH+9sh/I8GYFQDMKoBGNUAjGoARjUAoxqAUQ3AqAZg1CHfxOvl9pknPM6nwJrj9Z7f6eP97ZBvoAEY1QCMagBGNQCjGoBRDcCoBmBUAzCqARj1EoCf9Hq5feYJH+9vh3xhDcCoBmBUAzCqARjVAIxqAEY1AKMagFENwKiXAN/e43zKM47Xe5Y0AKMagFENwKgGYFQDMKoBGNUAjGoARjUAo17yxb1ebp95wuN8Cn/e8XrP3/A4nwK/WwMwqgEY1QCMagBGNQCjGoBRDcCoBmBUAzCqARjVAIxqAEY1AKMagFENwKgGYFQDMKoBGNUAjHoJ/ITH+RR41uvl9pknfLy/HfIXNACjGoBRDcCoBmBUAzCqARjVAIxqAEY1AKMagFENwKgGYFQDMKoBGNUAjGoARjUAoxqAUQ3AqJfwrR2v93wHj/Mp8Ls1AKMagFENwKgGYFQDMKoBGNUAjGoARjUAoxqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjGoBRDcCol/CtPc6n/E7H6z3wXTQAoxqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjGoBRDcCoBmBUAzCqARjVAIxqAEY1AKMagFENwKgGYFQDMKoBGNUAjGoARjUAoxqAUQ3AqAZgVAMw6iXwEx7nU55xvN4DX10DMKoBGNUAjGoARjUAoxqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjGoBRDcCoBmBUAzCqARjVAIw65Jt4vdw+84TH+ZQlx+s9/LrH+ZTv4Hi952/4eH875AtrAEY1AKMagFENwKgGYFQDMKoBGNUAjGoARjUAoxqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjGoBRL+Fbe5xPAX6sARjVAIxqAEY1AKMagFENwKgGYFQDMKoBGNUAjGoARjUAoxqAUQ3AqAZgVAMwqgEY1QCMagBGvQT4Zx2v9/DrGoBRDcCoBmBUAzCqARjVAIxqAEY1AKMagFGHjHm93D7zhMf5FP49x+s9/Hkf72+HfAMNwKgGYFQDMKoBGNUAjGoARjUAoxqAUQ3AqEP4odfL7TMw5uP97ZAhDcCoBmBUAzCqARjVAIxqAEY1AKMagFENwKhD+FJeL7fP8M/5eH87hH9OAzCqARjVAIxqAEY1AKMagFENwKgGYFQDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB8Of8BspBTh/0cS3UAAAAASUVORK5CYII=); --down:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAFACAYAAADNkKWqAAAD9ElEQVR4Ae3BwVVbBwAEwP37KETUgaqCOkRVog7UieK7ffALdqx4ZyYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAF92hIdyulzv4be7vZ2PMK8BGNUAjGoARjUAoxqAUQ3AqAZgVAMwqgEYdYQvOV2u98CDu72dj/CdBmBUAzCqARjVAIxqAEY1AKMagFENwKgGYNQRfuh0ud4DY25v5yNDGoBRDcCoBmBUAzCqARjVAIxqAEY1AKMagFFHxpwu13uA/8Tt7XzkgTUAoxqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjGoBRDcCoBmBUAzCqARjVAIxqAEY1AKMagFENwKgGYFQDMKoBGNUAjGoARjUAoxqAUQ3AqAZgVAMw6il/idPleg8P4/P1JX/C8/tH4Gc1AKMagFENwKgGYFQDMKoBGNUAjGoARjUAoxqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjGoBRDcCop8Bv8Pz+EXh0DcCoBmBUAzCqARjVAIxqAEY1AKMagFENwKgGYFQDMKoBGNUAjGoARjUAoxqAUQ3AqAZgVAMw6inwzefrS/4Gz+8fgZ/VAIxqAEY1AKMagFENwKgGYFQDMKoBGNUAjGoARjUAoxqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjngLfPL9/5Ff6fH0JPLoGYFQDMKoBGNUAjGoARjUAoxqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjGoBRDcCoBmBUAzCqARjVAIxqAEY1AKMagFENwKgGYFQDMKoBGNUAjGoARj0FfoPn94/8jM/Xl8Cf0gCMagBGNQCjGoBRDcCoBmBUAzCqARjVAIxqAEY1AKMagFENwKgGYFQDMKoBGNUAjGoARjUAo46MOV2u9/Cdz9eX8O89v3+E793ezkceWAMwqgEY1QCMagBGNQCjGoBRDcCoBmBUAzCqARjVAIxqAEY1AKMagFENwKgGYFQDMKoBGNUAjHoKfPP8/hFY0wCMagBGNQCjGoBRDcCoBmBUAzCqARjVAIxqAEY1AKMagFENwKgGYFQDMKoBGNUAjGoARjUAoxqAUQ3AqAZgVAMwqgEY1QCMagBGNQCjGoBRDcCoI/zQ6XK9B/iS29v5yANrAEY1AKMagFENwKgGYFQDMKoBGNUAjGoARh3hS06X6z0w5vZ2PvIXaABGNQCjGoBRDcCoBmBUAzCqARjVAIxqAEYd4X/pdLnew//O7e18hIfRAIxqAEY1AKMagFENwKgGYFQDMKoBGNUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwC/wBfxzZR9vCWugAAAABJRU5ErkJggg==); }
     .icon-button {
       width: var(--button-size); height: var(--button-size);
       display: block; appearance: none; padding: 0; border: 0;
@@ -174,20 +178,36 @@ OTHER DEALINGS IN THE FONT SOFTWARE. -->
       image-rendering: pixelated; cursor: var(--pointer); touch-action: manipulation;
     }
     .icon-button:active, .icon-button[data-down],
-    .active-tool[aria-pressed="true"], #settings-toggle[aria-expanded="true"] {
+    .active-tool[aria-pressed="true"], .icon-button[aria-expanded="true"] {
       background-image: var(--down);
     }
     :focus-visible { outline: 2px dashed var(--blue); outline-offset: 1px; }
-    .settings-panel {
-      position: absolute; right: 0; bottom: calc(var(--button-size) + var(--gap));
+    .panel {
+      position: absolute; right: 0; z-index: 3;
       width: min(374px, calc(100vw - var(--left) - var(--right)));
       max-height: calc(var(--app-height, 100dvh) - var(--top) - var(--bottom) - var(--button-size) - 2 * var(--gap));
-      padding: 24px 26px 14px 22px;
-      display: grid; gap: 7px;
-      background: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNzIiIGhlaWdodD0iMTEyIiB2aWV3Qm94PSIwIDAgMTcyIDExMiIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj4KPHBhdGggZmlsbD0iIzIwOGRjNCIgZD0iTTEgN0gyVjVINFYzSDdWMkgzNlYxSDYzVjJIOThWMUgxNTBWMkgxNjVWM0gxNjhWNUgxNzBWOUgxNzFWMzFIMTcwVjQ3SDE3MVY3N0gxNzBWMTAzSDE2OVYxMDZIMTY3VjEwOEgxNjNWMTEwSDE0M1YxMTFIODFWMTEwSDYxVjExMUgxMVYxMTBINlYxMDlINFYxMDdIMlYxMDJIMVY3MUgwVjUzSDFWMzNIMFYxMEgxWiIvPgo8cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTIgOEgzVjZINVY0SDhWM0gzNlYySDYzVjNIOThWMkgxNTBWM0gxNjRWNEgxNjZWNUgxNjdWOEgxNjhWMzBIMTY3VjQ4SDE2OFY3NkgxNjdWMTAxSDE2NlYxMDRIMTYzVjEwNkgxNDFWMTA3SDgxVjEwNkg2MFYxMDdIMTBWMTA2SDZWMTA1SDRWMTAzSDNWMTAwSDJWNzFIMVY1M0gyVjMzSDFWMTBIMloiLz4KPC9zdmc+Cg==) center / 100% 100% no-repeat;
+      display: grid;
+      background: center / 100% 100% no-repeat;
       overflow: auto; overscroll-behavior: contain; cursor: var(--pointer);
     }
-    .settings-panel[hidden] { display: none; }
+    .panel[hidden] { display: none; }
+    .settings-panel {
+      bottom: calc(var(--button-size) + var(--gap));
+      padding: 24px 26px 14px 22px; gap: 7px;
+      background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNzIiIGhlaWdodD0iMTEyIiB2aWV3Qm94PSIwIDAgMTcyIDExMiIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj4KPHBhdGggZmlsbD0iIzIwOGRjNCIgZD0iTTEgN0gyVjVINFYzSDdWMkgzNlYxSDYzVjJIOThWMUgxNTBWMkgxNjVWM0gxNjhWNUgxNzBWOUgxNzFWMzFIMTcwVjQ3SDE3MVY3N0gxNzBWMTAzSDE2OVYxMDZIMTY3VjEwOEgxNjNWMTEwSDE0M1YxMTFIODFWMTEwSDYxVjExMUgxMVYxMTBINlYxMDlINFYxMDdIMlYxMDJIMVY3MUgwVjUzSDFWMzNIMFYxMEgxWiIvPgo8cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTIgOEgzVjZINVY0SDhWM0gzNlYySDYzVjNIOThWMkgxNTBWM0gxNjRWNEgxNjZWNUgxNjdWOEgxNjhWMzBIMTY3VjQ4SDE2OFY3NkgxNjdWMTAxSDE2NlYxMDRIMTYzVjEwNkgxNDFWMTA3SDgxVjEwNkg2MFYxMDdIMTBWMTA2SDZWMTA1SDRWMTAzSDNWMTAwSDJWNzFIMVY1M0gyVjMzSDFWMTBIMloiLz4KPC9zdmc+Cg==);
+    }
+    .info-panel {
+      top: calc(var(--button-size) + var(--gap));
+      padding: 23px 26px 26px 22px; gap: 14px;
+      font-size: clamp(10px, 3.2vw, 12px); line-height: 1.8;
+      background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNzIiIGhlaWdodD0iNjIiIHZpZXdCb3g9IjAgMCAxNzIgNjIiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiIHNoYXBlLXJlbmRlcmluZz0iY3Jpc3BFZGdlcyI+CjxwYXRoIGZpbGw9IiMyMDhkYzQiIGQ9Ik0xIDdIMlY1SDRWM0g3VjJIMzZWMUg2M1YySDk4VjFIMTUwVjJIMTY1VjNIMTY4VjVIMTcwVjlIMTcxVjE5SDE3MFYyOEgxNzFWNDJIMTcwVjUzSDE2OVY1NkgxNjdWNThIMTYzVjYwSDE0M1Y2MUg4MVY2MEg2MVY2MUgxMVY2MEg2VjU5SDRWNTdIMlY1MkgxVjQxSDBWMzFIMVYyMEgwVjEwSDFaIi8+CjxwYXRoIGZpbGw9IndoaXRlIiBkPSJNMiA4SDNWNkg1VjRIOFYzSDM2VjJINjNWM0g5OFYySDE1MFYzSDE2NFY0SDE2NlY1SDE2N1Y4SDE2OFYxOEgxNjdWMjlIMTY4VjQxSDE2N1Y1MUgxNjZWNTRIMTYzVjU2SDE0MVY1N0g4MVY1Nkg2MFY1N0gxMFY1Nkg2VjU1SDRWNTNIM1Y1MEgyVjQxSDFWMzFIMlYyMEgxVjEwSDJaIi8+Cjwvc3ZnPgo=);
+    }
+    .info-panel p { margin: 0; }
+    .info-panel a {
+      color: inherit; cursor: inherit; text-underline-offset: 4px;
+      text-decoration-thickness: 2px; text-decoration-skip-ink: none;
+      white-space: nowrap; padding-block: 6px;
+    }
     .meter { min-width: 0; }
     .meter label {
       display: flex; align-items: baseline; justify-content: space-between;
@@ -226,7 +246,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE. -->
     .rail:has(input:focus-visible) { outline: 2px dashed var(--blue); outline-offset: 1px; }
     @media (max-width: 390px) {
       :root { --button-size: clamp(46px, 16vw, 60px); --gap: 3px; }
-      .settings-panel { padding-left: 17px; padding-right: 20px; }
+      .panel { padding-left: 17px; padding-right: 20px; }
     }
     @media (max-height: 480px) and (orientation: landscape) {
       :root { --button-size: 50px; --gap: 2px; }
@@ -241,34 +261,42 @@ OTHER DEALINGS IN THE FONT SOFTWARE. -->
   </style>
 </head>
 <body>
-  <main aria-label="Авоська с мандаринами">
-    <canvas id="scene" role="img" aria-label="Подвешенная авоська с десятью мандаринами над полом."></canvas>
+  <main aria-label="авоська с мандаринами">
+    <canvas id="scene" role="img" aria-label="подвешенная авоська с десятью мандаринами над полом."></canvas>
 
-    <div class="controls actions" role="group" aria-label="Управление симуляцией">
-      <button type="button" class="icon-button" id="pause" data-paused="false" aria-label="Пауза" title="Пауза" aria-keyshortcuts="Space"></button>
-      <button type="button" class="icon-button" id="reset" aria-label="Сбросить" title="Сбросить" aria-keyshortcuts="R"></button>
+    <div class="controls actions" role="group" aria-label="управление симуляцией">
+      <button type="button" class="icon-button" id="pause" data-paused="false" aria-label="пауза" title="пауза" aria-keyshortcuts="Space"></button>
+      <button type="button" class="icon-button" id="reset" aria-label="сбросить" title="сбросить" aria-keyshortcuts="R"></button>
     </div>
 
-    <div class="controls tools" role="group" aria-label="Инструменты">
-      <button type="button" class="icon-button active-tool" id="tool-cut" aria-pressed="true" aria-label="Резать" title="Резать"></button>
-      <button type="button" class="icon-button active-tool" id="tool-grab" aria-pressed="false" aria-label="Хватать" title="Хватать. Быстрый захват через Shift и левую кнопку мыши."></button>
-      <button type="button" class="icon-button active-tool" id="tool-orbit" aria-pressed="false" aria-label="Вращать камеру" title="Вращать камеру. Можно зажать правую кнопку мыши."></button>
-      <button type="button" class="icon-button" id="sound" aria-pressed="true" aria-label="Звук" title="Выключить звук"></button>
+    <div class="info">
+      <button type="button" class="icon-button" id="info-toggle" aria-label="информация" title="информация" aria-controls="info-panel" aria-expanded="false"></button>
+      <div class="panel info-panel" id="info-panel" role="group" aria-label="об игре" hidden>
+        <p>вращать камеру —<br>пкм или два пальца.</p>
+        <p>сделал <a id="author" href="https://t.me/gornostuff" target="_blank" rel="noopener noreferrer">ваня горностаев</a>.</p>
+      </div>
+    </div>
+
+    <div class="controls tools" role="group" aria-label="инструменты">
+      <button type="button" class="icon-button active-tool" id="tool-cut" aria-pressed="true" aria-label="резать" title="резать"></button>
+      <button type="button" class="icon-button active-tool" id="tool-grab" aria-pressed="false" aria-label="хватать" title="хватать. быстрый захват через shift и левую кнопку мыши."></button>
+      <button type="button" class="icon-button active-tool" id="tool-orbit" aria-pressed="false" aria-label="вращать камеру" title="вращать камеру. можно зажать правую кнопку мыши."></button>
+      <button type="button" class="icon-button" id="sound" aria-pressed="true" aria-label="звук" title="выключить звук"></button>
     </div>
 
     <div class="settings">
-      <button type="button" class="icon-button" id="settings-toggle" aria-label="Настройки" title="Настройки" aria-controls="settings-panel" aria-expanded="false"></button>
-      <div class="settings-panel" id="settings-panel" role="group" aria-label="Настройки симуляции" hidden>
+      <button type="button" class="icon-button" id="settings-toggle" aria-label="настройки" title="настройки" aria-controls="settings-panel" aria-expanded="false"></button>
+      <div class="panel settings-panel" id="settings-panel" role="group" aria-label="настройки симуляции" hidden>
         <div class="meter">
-          <label for="radius">Радиус разрыва <output id="radius-value" for="radius"></output></label>
+          <label for="radius">радиус разрыва <output id="radius-value" for="radius"></output></label>
           <div class="rail"><input id="radius" type="range" min="2" max="22" value="6"><span class="knob" aria-hidden="true"></span></div>
         </div>
         <div class="meter">
-          <label for="gravity">Гравитация <output id="gravity-value" for="gravity"></output></label>
+          <label for="gravity">гравитация <output id="gravity-value" for="gravity"></output></label>
           <div class="rail"><input id="gravity" type="range" min="0" max="19.6" step="0.1" value="9.8"><span class="knob" aria-hidden="true"></span></div>
         </div>
         <div class="meter">
-          <label for="strength">Прочность нитей <output id="strength-value" for="strength"></output></label>
+          <label for="strength">прочность нитей <output id="strength-value" for="strength"></output></label>
           <div class="rail"><input id="strength" type="range" min="5" max="160" value="100"><span class="knob" aria-hidden="true"></span></div>
         </div>
       </div>
@@ -300,6 +328,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE. -->
     const pauseButton = document.getElementById('pause');
     const settingsButton = document.getElementById('settings-toggle');
     const settingsPanel = document.getElementById('settings-panel');
+    const infoButton = document.getElementById('info-toggle');
+    const infoPanel = document.getElementById('info-panel');
     const radiusInput = document.getElementById('radius');
     const gravityInput = document.getElementById('gravity');
     const strengthInput = document.getElementById('strength');
@@ -1413,7 +1443,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE. -->
 
     scene.addEventListener('pointerdown', event => {
       const touch = event.pointerType === 'touch';
-      if ((event.button !== 0 && event.button !== 2) || !settingsPanel.hidden) return;
+      if ((event.button !== 0 && event.button !== 2) || !settingsPanel.hidden || !infoPanel.hidden) return;
       if (pointer.id !== null && !(touch && pointer.touch)) return;
       event.preventDefault();
       unlockAudio();
@@ -1507,7 +1537,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE. -->
       paused = next;
       remainder = 0;
       pauseButton.dataset.paused = String(paused);
-      const label = paused ? 'Продолжить' : 'Пауза';
+      const label = paused ? 'продолжить' : 'пауза';
       pauseButton.setAttribute('aria-label', label);
       pauseButton.title = label;
       paint();
@@ -1521,7 +1551,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE. -->
       setPaused(false);
     }
 
-    for (const button of [pauseButton, settingsButton, soundButton, ...Object.values(toolButtons), document.getElementById('reset')]) {
+    for (const button of [pauseButton, settingsButton, infoButton, soundButton, ...Object.values(toolButtons), document.getElementById('reset')]) {
       button.addEventListener('pointerdown', e => {
         if (e.button !== 0) return;
         button.setPointerCapture(e.pointerId);
@@ -1548,27 +1578,43 @@ OTHER DEALINGS IN THE FONT SOFTWARE. -->
     soundButton.addEventListener('click', () => {
       sound.enabled = !sound.enabled;
       soundButton.setAttribute('aria-pressed', String(sound.enabled));
-      soundButton.title = sound.enabled ? 'Выключить звук' : 'Включить звук';
+      soundButton.title = sound.enabled ? 'выключить звук' : 'включить звук';
       if (sound.enabled) unlockAudio();
       if (sound.master) sound.master.gain.setTargetAtTime(sound.enabled ? .67 : 0, sound.ctx.currentTime, .02);
     });
-    function setSettings(open) {
-      settingsPanel.hidden = !open;
-      settingsButton.setAttribute('aria-expanded', String(open));
+    const panels = [
+      {button: settingsButton, panel: settingsPanel},
+      {button: infoButton, panel: infoPanel}
+    ];
+
+    function showPanel(active) {
+      for (const {button, panel} of panels) {
+        panel.hidden = panel !== active;
+        button.setAttribute('aria-expanded', String(!panel.hidden));
+      }
     }
 
-    settingsButton.addEventListener('click', () => setSettings(settingsPanel.hidden));
+    for (const {button, panel} of panels) {
+      button.addEventListener('click', () => showPanel(panel.hidden ? panel : null));
+    }
+    document.getElementById('author').addEventListener('click', event => {
+      if (!telegram?.openTelegramLink) return;
+      telegram.openTelegramLink(event.currentTarget.href);
+      event.preventDefault();
+    });
     window.addEventListener('pointerdown', event => {
-      if (!settingsPanel.hidden && !event.target.closest('.settings')) setSettings(false);
+      if ((!settingsPanel.hidden || !infoPanel.hidden) && !event.target.closest('.settings, .info')) showPanel(null);
     });
     window.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !settingsPanel.hidden) {
+      if (event.key === 'Escape') {
+        const open = panels.find(item => !item.panel.hidden);
+        if (!open) return;
         event.preventDefault();
-        setSettings(false);
-        settingsButton.focus();
+        showPanel(null);
+        open.button.focus();
         return;
       }
-      if (event.repeat || event.metaKey || event.ctrlKey || event.altKey || event.target.closest?.('button, input')) return;
+      if (event.repeat || event.metaKey || event.ctrlKey || event.altKey || event.target.closest?.('button, input, a')) return;
       if (event.code === 'Space') {
         event.preventDefault();
         setPaused(!paused);
